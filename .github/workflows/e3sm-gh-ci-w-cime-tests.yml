@@ -2,7 +2,7 @@ name: gh-w
 
 on:
   pull_request:
-    branches: 
+    branches:
       - master
       - maint-3.0
     paths-ignore:
@@ -11,40 +11,38 @@ on:
       - 'components/*/docs/**'
       - 'components/*/mkdocs.yml'
 
-  workflow_dispatch:
+  workflow_dispatch: null
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ 
+    github.event.pull_request.number || github.run_id }}
   cancel-in-progress: true
 
 jobs:
 
   ci:
     if: ${{ github.repository == 'E3SM-Project/E3SM' }}
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
         test:
           - SMS_D_Ld1_P8.ne4pg2_oQU480.WCYCL2010NS.ghci-oci_gnu
           - ERS_Ld3_P8.ne4pg2_oQU480.WCYCL2010NS.ghci-oci_gnu.allactive-wcprod_1850
-    container: 
+    container:
       image: ghcr.io/e3sm-project/containers-ghci:ghci-0.2.1
 
     steps:
-      - 
-        name: Checkout
+      - name: Checkout
         uses: actions/checkout@v4
         with:
           show-progress: false
           submodules: recursive
-      - 
-        name: CIME
+      - name: CIME
         working-directory: cime/scripts
         run: |
           ./create_test ${{ matrix.test }} --wait --debug
-      - 
-        name: Artifacts
+      - name: Artifacts
         uses: actions/upload-artifact@v4
         if: ${{ always() }}
         with:

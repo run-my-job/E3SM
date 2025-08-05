@@ -3,7 +3,7 @@ name: eamxx-sa
 on:
   # Runs on PRs against master
   pull_request:
-    branches: [ master ]
+    branches: [master]
     types: [opened, synchronize, ready_for_review, reopened]
     paths:
       # first, yes to these
@@ -54,7 +54,8 @@ concurrency:
 
 env:
   # Submit to cdash only for nightlies or if the user explicitly forced a submission via workflow dispatch
-  submit: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.submit) }}
+  submit: ${{ github.event_name == 'schedule' || (github.event_name == 
+    'workflow_dispatch' && inputs.submit) }}
   generate: ${{ github.event_name == 'workflow_dispatch' && inputs.bless }}
   # Do EKAT testing for nightlies or (TODO: if EKAT label is present)
   ekat: ${{ github.event_name == 'schedule' }}
@@ -69,7 +70,7 @@ jobs:
           github.event.inputs.job_to_run == 'all'
         )
       }}
-    runs-on:  [self-hosted, ghci-snl-cpu, gcc]
+    runs-on: puzl-ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
@@ -102,7 +103,7 @@ jobs:
           github.event.inputs.job_to_run == 'all'
         )
       }}
-    runs-on:  [self-hosted, ghci-snl-cuda, cuda, gcc]
+    runs-on: puzl-ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
@@ -159,5 +160,8 @@ jobs:
           machine: ghci-snl-cuda
           generate: ${{ env.generate }}
           submit: ${{ env.submit }}
-          cmake-configs: Kokkos_ARCH_HOPPER90=${{ env.Hopper }};Kokkos_ARCH_AMPERE80=${{ env.Ampere }};Kokkos_ARCH_VOLTA70=${{ env.Volta }};CMAKE_CUDA_ARCHITECTURES=${{ env.CUDA_ARCH }};SCREAM_SMALL_KERNELS=${{ matrix.test.SK }}
+          cmake-configs: Kokkos_ARCH_HOPPER90=${{ env.Hopper 
+            }};Kokkos_ARCH_AMPERE80=${{ env.Ampere }};Kokkos_ARCH_VOLTA70=${{ 
+            env.Volta }};CMAKE_CUDA_ARCHITECTURES=${{ env.CUDA_ARCH 
+            }};SCREAM_SMALL_KERNELS=${{ matrix.test.SK }}
           ekat: ${{ env.ekat }}

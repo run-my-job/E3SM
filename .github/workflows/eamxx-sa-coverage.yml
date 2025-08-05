@@ -19,11 +19,12 @@ concurrency:
 
 env:
   # Submit to cdash only for nightlies or if the user explicitly forced a submission via workflow dispatch
-  submit: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.submit) }}
+  submit: ${{ github.event_name == 'schedule' || (github.event_name == 
+    'workflow_dispatch' && inputs.submit) }}
 
 jobs:
   gcc-openmp:
-    runs-on:  [self-hosted, ghci-snl-cpu, gcc]
+    runs-on: puzl-ubuntu-latest
     name: gcc-openmp / cov
     steps:
       - name: Check out the repository
@@ -43,7 +44,7 @@ jobs:
           submit: ${{ env.submit }}
           cmake-configs: Kokkos_ENABLE_OPENMP=ON
   gcc-cuda:
-    runs-on:  [self-hosted, ghci-snl-cuda, cuda, gcc]
+    runs-on: puzl-ubuntu-latest
     name: gcc-cuda / cov
     steps:
       - name: Check out the repository
@@ -90,4 +91,6 @@ jobs:
           machine: ghci-snl-cuda
           generate: false
           submit: ${{ env.submit }}
-          cmake-configs: Kokkos_ARCH_HOPPER90=${{ env.Hopper }};Kokkos_ARCH_AMPERE80=${{ env.Ampere }};Kokkos_ARCH_VOLTA70=${{ env.Volta }};CMAKE_CUDA_ARCHITECTURES=${{ env.CUDA_ARCH }}
+          cmake-configs: Kokkos_ARCH_HOPPER90=${{ env.Hopper 
+            }};Kokkos_ARCH_AMPERE80=${{ env.Ampere }};Kokkos_ARCH_VOLTA70=${{ 
+            env.Volta }};CMAKE_CUDA_ARCHITECTURES=${{ env.CUDA_ARCH }}

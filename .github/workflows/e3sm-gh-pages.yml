@@ -1,43 +1,18 @@
 name: Build and deploy gh-pages branch with Mkdocs
 
-on:
-  # Runs every time master branch is updated
-  push:
-    branches: ["master"]
-    # But only if docs-related files are touched
-    paths:
-      - .github/workflows/e3sm-gh-pages.yml
-      - ./mkdocs.yml
-      - ./tools/*/mkdocs.yml
-      - ./tools/docs/**
-      - components/*/mkdocs.yaml
-      - components/*/docs/**
-      - components/eamxx/cime_config/namelist_defaults_scream.xml
-  # Runs every time a PR is open against master
-  pull_request:
-    branches: ["master"]
-    # But only if docs-related files are touched
-    paths:
-      - .github/workflows/e3sm-gh-pages.yml
-      - ./mkdocs.yml
-      - ./tools/*/mkdocs.yml
-      - ./tools/docs/**
-      - components/*/mkdocs.yaml
-      - components/*/docs/**
-      - components/eamxx/cime_config/namelist_defaults_scream.xml
-  workflow_dispatch:
+on: push
 
 concurrency:
   # Prevent 2+ copies of this workflow from running concurrently
   group: e3sm-docs-action
-  
+
 jobs:
   Build-and-Deploy-docs:
     if: ${{ github.repository == 'E3SM-Project/E3SM' }}
     defaults:
       run:
         shell: bash -leo pipefail {0}
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
@@ -50,7 +25,9 @@ jobs:
           # And even in the upstream, we mainly need only components/xyz/docs (and a few more places).
           submodules: true
       - name: Show action trigger
-        run: echo "= The job was automatically triggered by a ${{github.event_name}} event on repo ${{github.event.repository.name}}."
+        run: echo "= The job was automatically triggered by a 
+          ${{github.event_name}} event on repo 
+          ${{github.event.repository.name}}."
       - name: Install Python deps
         uses: mamba-org/setup-micromamba@v2
         with:
@@ -85,7 +62,9 @@ jobs:
           folder: ./site/
       # If it's a PR from within the same repo, deploy to a preview page
       # For security reasons, PRs from forks cannot write into gh-pages for now
-      - if: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]' }}
+      - if: ${{ github.event_name == 'pull_request' && 
+          github.event.pull_request.head.repo.full_name == github.repository && 
+          github.actor != 'dependabot[bot]' }}
         name: Preview docs
         uses: rossjrw/pr-preview-action@v1
         with:

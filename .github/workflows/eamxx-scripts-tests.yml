@@ -3,7 +3,7 @@ name: eamxx-scripts
 on:
   # Runs on PRs against master, but only if they touch eamxx scripts
   pull_request:
-    branches: [ master ]
+    branches: [master]
     types: [opened, synchronize, ready_for_review, reopened]
     paths:
       - 'components/eamxx/scripts/**'
@@ -31,11 +31,12 @@ concurrency:
 
 env:
   # Submit to cdash only for nightlies or if the user explicitly forced a submission via workflow dispatch
-  submit: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.submit) }}
+  submit: ${{ github.event_name == 'schedule' || (github.event_name == 
+    'workflow_dispatch' && inputs.submit) }}
 
 jobs:
   cpu-gcc:
-    runs-on:  [self-hosted, gcc, ghci-snl-cpu]
+    runs-on: puzl-ubuntu-latest
     steps:
       - name: Check out the repository
         uses: actions/checkout@v4
